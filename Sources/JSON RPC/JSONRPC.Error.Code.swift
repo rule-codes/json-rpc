@@ -1,6 +1,6 @@
 internal import IETF_RFC_8259
 
-extension JSON_RPC.Error {
+extension JSONRPC.Error {
     public struct Code: RawRepresentable, Sendable, Hashable {
         public var rawValue: Int
 
@@ -10,7 +10,7 @@ extension JSON_RPC.Error {
     }
 }
 
-extension JSON_RPC.Error.Code {
+extension JSONRPC.Error.Code {
     public static let parseError = Self(rawValue: -32700)
     public static let invalidRequest = Self(rawValue: -32600)
     public static let methodNotFound = Self(rawValue: -32601)
@@ -20,7 +20,7 @@ extension JSON_RPC.Error.Code {
     public var isServerError: Bool { (-32099)...(-32000) ~= rawValue }
 }
 
-extension JSON_RPC.Error.Code {
+extension JSONRPC.Error.Code {
     internal var value: IETF.RFC.`8259`.Value {
         .number(IETF.RFC.`8259`.Number(self.rawValue))
     }

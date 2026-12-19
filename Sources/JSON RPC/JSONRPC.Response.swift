@@ -1,18 +1,18 @@
 public import IETF_RFC_8259
 
-extension JSON_RPC {
+extension JSONRPC {
     public struct Response: Sendable, Hashable {
-        public var id: JSON_RPC.ID
-        public var result: Swift::Result<IETF.RFC.`8259`.Value, JSON_RPC.Error>
+        public var id: JSONRPC.ID
+        public var result: Swift::Result<IETF.RFC.`8259`.Value, JSONRPC.Error>
 
-        public init(id: JSON_RPC.ID, result: Swift::Result<IETF.RFC.`8259`.Value, JSON_RPC.Error>) {
+        public init(id: JSONRPC.ID, result: Swift::Result<IETF.RFC.`8259`.Value, JSONRPC.Error>) {
             self.id = id
             self.result = result
         }
     }
 }
 
-extension JSON_RPC.Response {
+extension JSONRPC.Response {
     public var value: IETF.RFC.`8259`.Value {
         let outcome: (key: String, value: IETF.RFC.`8259`.Value)
         switch result {
@@ -20,7 +20,7 @@ extension JSON_RPC.Response {
         case .failure(let error): outcome = ("error", error.value)
         }
         return .object(
-            IETF.RFC.`8259`.Object([("jsonrpc", .string(JSON_RPC.version)), ("id", id.value), outcome])
+            IETF.RFC.`8259`.Object([("jsonrpc", .string(JSONRPC.version)), ("id", id.value), outcome])
         )
     }
 }

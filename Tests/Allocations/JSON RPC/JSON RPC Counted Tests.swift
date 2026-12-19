@@ -7,12 +7,12 @@
     extension Allocations {
         @Test
         func `JSON-RPC values build one object`() {
-            let request = JSON_RPC.Request(method: "subtract", id: .number(IETF.RFC.`8259`.Number(1)))
-            let error = JSON_RPC.Error(code: .invalidRequest, message: "Invalid Request")
-            Self.record("JSON_RPC.Request.value", expected: 1) {
+            let request = JSONRPC.Request(method: "subtract", id: .number(IETF.RFC.`8259`.Number(1)))
+            let error = JSONRPC.Error(code: .invalidRequest, message: "Invalid Request")
+            Self.record("JSONRPC.Request.value", expected: 1) {
                 Benchmark.consume(request.value)
             }
-            Self.record("JSON_RPC.Error.value", expected: 1) {
+            Self.record("JSONRPC.Error.value", expected: 1) {
                 Benchmark.consume(error.value)
             }
         }

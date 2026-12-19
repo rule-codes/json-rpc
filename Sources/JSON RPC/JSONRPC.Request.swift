@@ -1,12 +1,12 @@
 public import IETF_RFC_8259
 
-extension JSON_RPC {
+extension JSONRPC {
     public struct Request: Sendable, Hashable {
         public var method: String
-        public var params: JSON_RPC.Parameters?
-        public var id: JSON_RPC.ID?
+        public var params: JSONRPC.Parameters?
+        public var id: JSONRPC.ID?
 
-        public init(method: String, params: JSON_RPC.Parameters? = nil, id: JSON_RPC.ID?) {
+        public init(method: String, params: JSONRPC.Parameters? = nil, id: JSONRPC.ID?) {
             self.method = method
             self.params = params
             self.id = id
@@ -14,23 +14,23 @@ extension JSON_RPC {
     }
 }
 
-extension JSON_RPC.Request {
-    public init(_ value: IETF.RFC.`8259`.Value) throws(JSON_RPC.Error) {
+extension JSONRPC.Request {
+    public init(_ value: IETF.RFC.`8259`.Value) throws(JSONRPC.Error) {
         guard let object = value.object,
-            object["jsonrpc"]?.string == JSON_RPC.version,
+            object["jsonrpc"]?.string == JSONRPC.version,
             let method = object["method"]?.string
-        else { throw JSON_RPC.Error(code: .invalidRequest, message: "Invalid Request") }
-        var params: JSON_RPC.Parameters?
+        else { throw JSONRPC.Error(code: .invalidRequest, message: "Invalid Request") }
+        var params: JSONRPC.Parameters?
         if let member = object["params"] {
-            guard let parsed = JSON_RPC.Parameters(member) else {
-                throw JSON_RPC.Error(code: .invalidRequest, message: "Invalid Request")
+            guard let parsed = JSONRPC.Parameters(member) else {
+                throw JSONRPC.Error(code: .invalidRequest, message: "Invalid Request")
             }
             params = parsed
         }
-        var id: JSON_RPC.ID?
+        var id: JSONRPC.ID?
         if let member = object["id"] {
-            guard let parsed = JSON_RPC.ID(member) else {
-                throw JSON_RPC.Error(code: .invalidRequest, message: "Invalid Request")
+            guard let parsed = JSONRPC.ID(member) else {
+                throw JSONRPC.Error(code: .invalidRequest, message: "Invalid Request")
             }
             id = parsed
         }
@@ -42,7 +42,7 @@ extension JSON_RPC.Request {
     public var value: IETF.RFC.`8259`.Value {
         var members: [(key: String, value: IETF.RFC.`8259`.Value)] = []
         members.reserveCapacity(4)
-        members.append(("jsonrpc", .string(JSON_RPC.version)))
+        members.append(("jsonrpc", .string(JSONRPC.version)))
         members.append(("method", .string(method)))
         if let params { members.append(("params", params.value)) }
         if let id { members.append(("id", id.value)) }

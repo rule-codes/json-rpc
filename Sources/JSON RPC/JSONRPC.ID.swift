@@ -1,6 +1,6 @@
 public import IETF_RFC_8259
 
-extension JSON_RPC {
+extension JSONRPC {
     public enum ID: Sendable, Hashable {
         case string(String)
         case number(IETF.RFC.`8259`.Number)
@@ -8,7 +8,7 @@ extension JSON_RPC {
     }
 }
 
-extension JSON_RPC.ID {
+extension JSONRPC.ID {
     public init?(_ value: IETF.RFC.`8259`.Value) {
         switch value {
         case .string(let string): self = .string(string)
