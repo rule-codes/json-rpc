@@ -1,7 +1,7 @@
 public import IETF_RFC_8259
 
 extension JSONRPC {
-    public struct Error: Swift::Error, Sendable, Hashable {
+    public struct Error: Swift::Error, Hashable {
         public var code: JSONRPC.Error.Code
         public var message: String
         public var data: IETF.RFC.`8259`.Value?
