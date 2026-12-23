@@ -15,6 +15,11 @@ extension JSONRPC {
 }
 
 extension JSONRPC.Error {
+    public init?(_ value: IETF.RFC.`8259`.Value) {
+        guard let code = value["code"]?.number?.int, let message = value["message"]?.string else { return nil }
+        self.init(code: JSONRPC.Error.Code(rawValue: code), message: message, data: value["data"])
+    }
+
     public var value: IETF.RFC.`8259`.Value {
         var members: [(key: String, value: IETF.RFC.`8259`.Value)] = []
         members.reserveCapacity(3)

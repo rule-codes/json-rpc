@@ -13,6 +13,25 @@ extension JSONRPC {
 }
 
 extension JSONRPC.Response {
+    public init(_ value: IETF.RFC.`8259`.Value) throws(JSONRPC.Error) {
+        let invalid = JSONRPC.Error(code: .invalidRequest, message: "Invalid Response")
+        guard let object = value.object,
+            object["jsonrpc"]?.string == JSONRPC.version,
+            let id = object["id"].flatMap(JSONRPC.ID.init)
+        else { throw invalid }
+        switch (object["result"], object["error"]) {
+        case (.some(let result), .none):
+            self.init(id: id, result: .success(result))
+
+        case (.none, .some(let error)):
+            guard let error = JSONRPC.Error(error) else { throw invalid }
+            self.init(id: id, result: .failure(error))
+
+        default:
+            throw invalid
+        }
+    }
+
     public var value: IETF.RFC.`8259`.Value {
         let outcome: (key: String, value: IETF.RFC.`8259`.Value)
         switch result {

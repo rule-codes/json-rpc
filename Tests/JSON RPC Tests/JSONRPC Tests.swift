@@ -89,4 +89,29 @@ struct `JSONRPC Tests` {
         #expect(JSONRPC.Error.Code(rawValue: -32050).isServerError)
         #expect(!JSONRPC.Error.Code.internalError.isServerError)
     }
+
+    @Test
+    func `a response with a result or an error round-trips through its value`() throws {
+        let success = JSONRPC.Response(id: .number(IETF.RFC.`8259`.Number(1)), result: .success(["a": 1]))
+        let failure = JSONRPC.Response(
+            id: .null,
+            result: .failure(JSONRPC.Error(code: .parseError, message: "Parse error", data: "x"))
+        )
+        #expect(try JSONRPC.Response(success.value) == success)
+        #expect(try JSONRPC.Response(failure.value) == failure)
+    }
+
+    @Test(arguments: [
+        IETF.RFC.`8259`.Value(arrayLiteral: 1),
+        ["jsonrpc": "2.0", "result": 1],
+        ["jsonrpc": "1.0", "id": 1, "result": 1],
+        ["jsonrpc": "2.0", "id": 1],
+        ["jsonrpc": "2.0", "id": 1, "result": 1, "error": ["code": 1, "message": "m"]],
+        ["jsonrpc": "2.0", "id": 1, "error": ["message": "m"]],
+    ])
+    func `malformed responses are refused`(value: IETF.RFC.`8259`.Value) {
+        #expect(throws: JSONRPC.Error(code: .invalidRequest, message: "Invalid Response")) {
+            try JSONRPC.Response(value)
+        }
+    }
 }
