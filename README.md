@@ -1,6 +1,6 @@
 # json-rpc
 
-Use this package when you need to read and write JSON-RPC 2.0 requests and responses, working on parsed JSON as IETF.RFC.8259.Value.
+Use this package when you need to read a JSON-RPC 2.0 request or build a JSON-RPC 2.0 response, working on parsed JSON as IETF.RFC.8259.Value.
 
 Class: standard.
 
